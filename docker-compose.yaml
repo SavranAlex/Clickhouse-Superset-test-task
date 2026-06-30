@@ -1,0 +1,120 @@
+services:
+  # ClickHouse Node 1
+  clickhouse-1:
+    image: clickhouse/clickhouse-server:24.3
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    environment:
+      CLICKHOUSE_KEEPER_ID: 1
+      CLICKHOUSE_SHARD_ID: 1
+      CLICKHOUSE_REPLICA_ID: clickhouse-1
+    volumes:
+      - clickhouse1_data:/var/lib/clickhouse
+      - ./queries:/home/queries
+      - ./clickhouse-config/cluster.xml:/etc/clickhouse-server/config.d/cluster.xml:ro
+      - ./clickhouse-config/keeper.xml:/etc/clickhouse-server/config.d/keeper.xml:ro
+      - ./clickhouse-config/macros.xml:/etc/clickhouse-server/config.d/macros.xml:ro
+      - ./clickhouse-config/users.xml:/etc/clickhouse-server/users.d/users.xml:ro
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    networks:
+      - clickhouse-network
+
+  # ClickHouse Node 2
+  clickhouse-2:
+    image: clickhouse/clickhouse-server:24.3
+    ports:
+      - "8124:8123"
+      - "9001:9000"
+    environment:
+      CLICKHOUSE_KEEPER_ID: 2
+      CLICKHOUSE_SHARD_ID: 2
+      CLICKHOUSE_REPLICA_ID: clickhouse-2
+    volumes:
+      - clickhouse2_data:/var/lib/clickhouse
+      - ./clickhouse-config/cluster.xml:/etc/clickhouse-server/config.d/cluster.xml:ro
+      - ./clickhouse-config/keeper.xml:/etc/clickhouse-server/config.d/keeper.xml:ro
+      - ./clickhouse-config/macros.xml:/etc/clickhouse-server/config.d/macros.xml:ro
+      - ./clickhouse-config/users.xml:/etc/clickhouse-server/users.d/users.xml:ro
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    networks:
+      - clickhouse-network
+
+  # ClickHouse Node 3
+  clickhouse-3:
+    image: clickhouse/clickhouse-server:24.3
+    ports:
+      - "8125:8123"
+      - "9002:9000"
+    environment:
+      CLICKHOUSE_KEEPER_ID: 3
+      CLICKHOUSE_SHARD_ID: 3
+      CLICKHOUSE_REPLICA_ID: clickhouse-3
+    volumes:
+      - clickhouse3_data:/var/lib/clickhouse
+      - ./clickhouse-config/cluster.xml:/etc/clickhouse-server/config.d/cluster.xml:ro
+      - ./clickhouse-config/keeper.xml:/etc/clickhouse-server/config.d/keeper.xml:ro
+      - ./clickhouse-config/macros.xml:/etc/clickhouse-server/config.d/macros.xml:ro
+      - ./clickhouse-config/users.xml:/etc/clickhouse-server/users.d/users.xml:ro
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    networks:
+      - clickhouse-network
+
+  # PostgreSQL for Superset metadata
+  superset-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: superset
+      POSTGRES_PASSWORD: superset
+      POSTGRES_DB: superset
+    volumes:
+      - superset_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U superset"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    networks:
+      - clickhouse-network
+
+  # Apache Superset
+  superset:
+    build: .
+    ports:
+      - "8088:8088"
+    environment:
+      SUPERSET_SECRET_KEY: "a_very_long_random_string_for_production_use"
+      DATABASE_URL: postgresql://superset:superset@superset-db:5432/superset
+    volumes:
+      - superset_home:/app/superset_home
+      - ./dashboards:/app/superset_home/dashboards_to_import
+    depends_on:
+      superset-db:
+        condition: service_healthy
+    networks:
+      - clickhouse-network
+    command: >
+      sh -c "superset db upgrade &&
+            (superset fab create-admin --username admin --firstname Admin --lastname User --email admin@superset.com --password admin || true) &&
+            superset init &&
+            superset run -p 8088 -h 0.0.0.0 --with-threads "
+
+volumes:
+  clickhouse1_data:
+  clickhouse2_data:
+  clickhouse3_data:
+  superset_db_data:
+  superset_home:
+
+networks:
+  clickhouse-network:

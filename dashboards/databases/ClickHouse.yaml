@@ -1,0 +1,15 @@
+database_name: ClickHouse
+sqlalchemy_uri: clickhousedb+connect://default@clickhouse-1:8123/data_marts
+cache_timeout: null
+expose_in_sqllab: true
+allow_run_async: false
+allow_ctas: false
+allow_cvas: false
+allow_dml: false
+allow_file_upload: false
+extra:
+  allows_virtual_table_explore: true
+impersonate_user: false
+configuration_method: dynamic_form
+uuid: 9602f4dc-dc33-4add-9f01-389889b10305
+version: 1.0.0

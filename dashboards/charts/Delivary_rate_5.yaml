@@ -1,0 +1,95 @@
+slice_name: Delivary rate
+description: null
+certified_by: null
+certification_details: null
+viz_type: big_number_total
+params:
+  datasource: 1__table
+  viz_type: big_number_total
+  matrixify_enable: false
+  matrixify_mode_columns: disabled
+  matrixify_dimension_selection_mode_columns: members
+  matrixify_dimension_columns:
+    dimension: ''
+    values: []
+  matrixify_topn_value_columns: 10
+  matrixify_all_sort_by_columns: a_to_z
+  matrixify_topn_order_columns: true
+  matrixify_show_column_headers: true
+  matrixify_fit_columns_dynamically: true
+  matrixify_mode_rows: disabled
+  matrixify_dimension_selection_mode_rows: members
+  matrixify_dimension_rows:
+    dimension: ''
+    values: []
+  matrixify_topn_value_rows: 10
+  matrixify_all_sort_by_rows: a_to_z
+  matrixify_topn_order_rows: true
+  matrixify_show_row_labels: true
+  matrixify_row_height: 300
+  matrixify_charts_per_row: 4
+  matrixify_cell_title_template: ''
+  metric:
+    expressionType: SQL
+    sqlExpression: (countIf(delivery_status = 'DELIVRD') / count(message_id))
+    column: null
+    aggregate: null
+    datasourceWarning: false
+    hasCustomLabel: false
+    label: (countIf(delivery_status = 'DELIVRD') / count(message_id))
+    optionName: metric_xlgz6t3cpgk_axj9ue6oxdl
+  adhoc_filters:
+  - clause: WHERE
+    subject: sent_date
+    operator: TEMPORAL_RANGE
+    comparator: No filter
+    expressionType: SIMPLE
+  header_font_size: 0.5
+  subtitle: "\u0414\u043E\u043B\u044F \u0434\u043E\u0441\u0442\u0430\u0432\u043B\u0435\
+    \u043D\u043D\u044B\u0445 \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0439"
+  subtitle_font_size: 0.15
+  show_metric_name: false
+  metric_name_font_size: 0.15
+  y_axis_format: .2%
+  time_format: smart_date
+  force_timestamp_formatting: false
+  conditional_formatting: []
+  extra_form_data: {}
+  dashboards:
+  - 1
+query_context: "{\"datasource\":{\"id\":1,\"type\":\"table\"},\"force\":false,\"queries\"\
+  :[{\"filters\":[{\"col\":\"sent_date\",\"op\":\"TEMPORAL_RANGE\",\"val\":\"No filter\"\
+  }],\"extras\":{\"having\":\"\",\"where\":\"\"},\"applied_time_extras\":{},\"columns\"\
+  :[],\"metrics\":[{\"expressionType\":\"SQL\",\"sqlExpression\":\"(countIf(delivery_status\
+  \ = 'DELIVRD') / count(message_id))\",\"column\":null,\"aggregate\":null,\"datasourceWarning\"\
+  :false,\"hasCustomLabel\":false,\"label\":\"(countIf(delivery_status = 'DELIVRD')\
+  \ / count(message_id))\",\"optionName\":\"metric_xlgz6t3cpgk_axj9ue6oxdl\"}],\"\
+  annotation_layers\":[],\"series_limit\":0,\"group_others_when_limit_reached\":false,\"\
+  order_desc\":true,\"url_params\":{},\"custom_params\":{},\"custom_form_data\":{}}],\"\
+  form_data\":{\"datasource\":\"1__table\",\"viz_type\":\"big_number_total\",\"matrixify_enable\"\
+  :false,\"matrixify_mode_columns\":\"disabled\",\"matrixify_dimension_selection_mode_columns\"\
+  :\"members\",\"matrixify_dimension_columns\":{\"dimension\":\"\",\"values\":[]},\"\
+  matrixify_topn_value_columns\":10,\"matrixify_all_sort_by_columns\":\"a_to_z\",\"\
+  matrixify_topn_order_columns\":true,\"matrixify_show_column_headers\":true,\"matrixify_fit_columns_dynamically\"\
+  :true,\"matrixify_mode_rows\":\"disabled\",\"matrixify_dimension_selection_mode_rows\"\
+  :\"members\",\"matrixify_dimension_rows\":{\"dimension\":\"\",\"values\":[]},\"\
+  matrixify_topn_value_rows\":10,\"matrixify_all_sort_by_rows\":\"a_to_z\",\"matrixify_topn_order_rows\"\
+  :true,\"matrixify_show_row_labels\":true,\"matrixify_row_height\":300,\"matrixify_charts_per_row\"\
+  :4,\"matrixify_cell_title_template\":\"\",\"metric\":{\"expressionType\":\"SQL\"\
+  ,\"sqlExpression\":\"(countIf(delivery_status = 'DELIVRD') / count(message_id))\"\
+  ,\"column\":null,\"aggregate\":null,\"datasourceWarning\":false,\"hasCustomLabel\"\
+  :false,\"label\":\"(countIf(delivery_status = 'DELIVRD') / count(message_id))\"\
+  ,\"optionName\":\"metric_xlgz6t3cpgk_axj9ue6oxdl\"},\"adhoc_filters\":[{\"clause\"\
+  :\"WHERE\",\"subject\":\"sent_date\",\"operator\":\"TEMPORAL_RANGE\",\"comparator\"\
+  :\"No filter\",\"expressionType\":\"SIMPLE\"}],\"header_font_size\":0.5,\"subtitle\"\
+  :\"\u0414\u043E\u043B\u044F \u0434\u043E\u0441\u0442\u0430\u0432\u043B\u0435\u043D\
+  \u043D\u044B\u0445 \u0441\u043E\u043E\u0431\u0449\u0435\u043D\u0438\u0439\",\"subtitle_font_size\"\
+  :0.15,\"show_metric_name\":false,\"metric_name_font_size\":0.15,\"y_axis_format\"\
+  :\".2%\",\"time_format\":\"smart_date\",\"force_timestamp_formatting\":false,\"\
+  conditional_formatting\":[],\"extra_form_data\":{},\"dashboards\":[1],\"force\"\
+  :false,\"result_format\":\"json\",\"result_type\":\"full\"},\"result_format\":\"\
+  json\",\"result_type\":\"full\"}"
+cache_timeout: null
+uuid: 5db7710a-200f-436d-85f9-1896e0a1b75b
+version: 1.0.0
+dataset_uuid: 92ce418f-a7e7-447f-992b-ce2b896af160
